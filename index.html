@@ -1,0 +1,2093 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOPE ALIVE FOUNDATION | Restoring Dignity, One Life at a Time</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: '#E63946',
+                        navy: '#1D3557',
+                        teal: '#2A9D8F',
+                        amber: '#F4A261',
+                        cream: '#F8F9FA',
+                        darkbg: '#0F172A',
+                        darkcard: '#1E293B'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Merriweather', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom Glassmorphism & Page Transitions */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass {
+            background: rgba(30, 41, 59, 0.85);
+        }
+        .page-view {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .page-view.active {
+            display: block;
+            opacity: 1;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E63946;
+            border-radius: 4px;
+        }
+        /* Printable Receipt Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-receipt, #printable-receipt * {
+                visibility: visible;
+            }
+            #printable-receipt {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+        /* Pulsing Alert */
+        @keyframes pulse-fast {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .animate-pulse-fast {
+            animation: pulse-fast 1.2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-cream text-slate-800 dark:bg-darkbg dark:text-slate-100 font-sans transition-colors duration-300 min-h-screen flex flex-col justify-between">
+
+    <!-- Top Emergency SOS Ticker Banner -->
+    <div class="bg-crimson text-white px-4 py-2 text-xs md:text-sm font-semibold flex items-center justify-between shadow-md">
+        <div class="flex items-center space-x-2 overflow-hidden whitespace-nowrap">
+            <span class="inline-block w-3 h-3 bg-white rounded-full animate-pulse-fast"></span>
+            <span class="bg-black/30 px-2 py-0.5 rounded text-xs font-bold tracking-wide uppercase">Urgent Alert</span>
+            <marquee class="w-full max-w-4xl">🚨 Flood Relief Active in Bihar & Assam - 1,400+ fresh hot meals served today | Winter Blanket distribution campaign ongoing in Northern Slums | Emergency Hotline: 1800-HOPE-SOS (24x7 Free Help)</marquee>
+        </div>
+        <div class="hidden sm:flex items-center space-x-3 text-xs shrink-0 pl-4">
+            <a href="#flood-relief" class="bg-white text-crimson px-3 py-1 rounded-full font-bold hover:bg-slate-100 transition shadow">Respond Now</a>
+            <button onclick="toggleDarkMode()" class="p-1 rounded bg-black/20 hover:bg-black/40 transition text-white" title="Toggle Light/Dark Theme">
+                <i id="theme-icon" class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-50 glass border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo & Branding -->
+                <a href="#home" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 bg-crimson rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg transform group-hover:scale-105 transition-all duration-300">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl md:text-2xl font-extrabold tracking-tight text-navy dark:text-white block leading-none">
+                            HOPE<span class="text-crimson">ALIVE</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold block mt-1">Foundation for Humanity</span>
+                    </div>
+                </a>
+
+                <!-- Quick Search Bar (Fuzzy Router Jump) -->
+                <div class="hidden lg:block relative w-72">
+                    <div class="relative">
+                        <input type="text" id="global-search" onkeyup="handleGlobalSearch()" placeholder="Search cause, event, or page..." class="w-full bg-slate-100 dark:bg-slate-800 text-xs text-slate-800 dark:text-slate-200 pl-9 pr-4 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson">
+                        <i class="fas fa-search absolute left-3 top-3 text-slate-400 text-xs"></i>
+                    </div>
+                    <!-- Search Results Dropdown -->
+                    <div id="search-results" class="hidden absolute top-12 left-0 right-0 bg-white dark:bg-darkcard border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl z-50 max-h-60 overflow-y-auto p-2"></div>
+                </div>
+
+                <!-- Primary Nav Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-4 text-xs font-bold uppercase tracking-wider">
+                    <a href="#home" class="nav-link px-3 py-2 rounded-lg hover:text-crimson transition">Home</a>
+                    <a href="#about" class="nav-link px-3 py-2 rounded-lg hover:text-crimson transition">About Us</a>
+                    <a href="#food-drive" class="nav-link px-3 py-2 rounded-lg hover:text-crimson transition">Food Drive</a>
+                    <a href="#flood-relief" class="nav-link px-3 py-2 rounded-lg text-crimson transition flex items-center gap-1"><i class="fas fa-biohazard"></i> SOS Relief</a>
+                    <a href="#volunteer" class="nav-link px-3 py-2 rounded-lg hover:text-crimson transition">Volunteer</a>
+                    
+                    <!-- Mega Dropdown Toggle -->
+                    <div class="relative group py-2">
+                        <button class="px-3 py-2 rounded-lg hover:text-crimson transition flex items-center gap-1">
+                            All 20 Pages <i class="fas fa-chevron-down text-[10px]"></i>
+                        </button>
+                        <!-- Mega Dropdown Menu -->
+                        <div class="absolute right-0 top-full hidden group-hover:block w-[680px] bg-white dark:bg-darkcard border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-6 grid grid-cols-3 gap-6 text-left transition-all duration-300">
+                            <div>
+                                <h4 class="text-xs font-black text-crimson uppercase tracking-wider mb-3 border-b border-slate-100 dark:border-slate-800 pb-1"><i class="fas fa-heart text-xs mr-1"></i> Core Needs</h4>
+                                <ul class="space-y-2 text-xs font-normal normal-case">
+                                    <li><a href="#home" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-home w-4 text-slate-400"></i> Home Page</a></li>
+                                    <li><a href="#food-drive" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-utensils w-4 text-slate-400"></i> Food for All</a></li>
+                                    <li><a href="#clothes-drive" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-shirt w-4 text-slate-400"></i> Warmth & Clothes</a></li>
+                                    <li><a href="#clean-water" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-faucet-drip w-4 text-slate-400"></i> Clean Drinking Water</a></li>
+                                    <li><a href="#elder-care" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-hands-holding-child w-4 text-slate-400"></i> Elder Care & Dignity</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-black text-teal uppercase tracking-wider mb-3 border-b border-slate-100 dark:border-slate-800 pb-1"><i class="fas fa-shield-halved text-xs mr-1"></i> Safety & Nature</h4>
+                                <ul class="space-y-2 text-xs font-normal normal-case">
+                                    <li><a href="#flood-relief" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-house-flood-water w-4 text-slate-400"></i> Flood Emergency</a></li>
+                                    <li><a href="#women-safety" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-person-dress w-4 text-slate-400"></i> Women Safety</a></li>
+                                    <li><a href="#tree-plantation" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-tree w-4 text-slate-400"></i> Tree Plantation</a></li>
+                                    <li><a href="#healthcare" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-hospital-user w-4 text-slate-400"></i> Medical Camps</a></li>
+                                    <li><a href="#animal-welfare" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-paw w-4 text-slate-400"></i> Animal Rescue</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-black text-amber uppercase tracking-wider mb-3 border-b border-slate-100 dark:border-slate-800 pb-1"><i class="fas fa-graduation-cap text-xs mr-1"></i> Future & Action</h4>
+                                <ul class="space-y-2 text-xs font-normal normal-case">
+                                    <li><a href="#education" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-book-open w-4 text-slate-400"></i> Child Education</a></li>
+                                    <li><a href="#skill-dev" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-briefcase w-4 text-slate-400"></i> Livelihood & Skills</a></li>
+                                    <li><a href="#sanitation" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-pump-soap w-4 text-slate-400"></i> Cleanliness Drives</a></li>
+                                    <li><a href="#impact-stories" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-star w-4 text-slate-400"></i> Impact Stories</a></li>
+                                    <li><a href="#volunteer" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-user-plus w-4 text-slate-400"></i> Get Involved</a></li>
+                                    <li><a href="#donate" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-receipt w-4 text-slate-400"></i> Donate & 80G Receipt</a></li>
+                                    <li><a href="#events" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-calendar-alt w-4 text-slate-400"></i> Events Calendar</a></li>
+                                    <li><a href="#blog" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-newspaper w-4 text-slate-400"></i> Field Reports</a></li>
+                                    <li><a href="#about" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-building w-4 text-slate-400"></i> About & Audits</a></li>
+                                    <li><a href="#contact" class="hover:text-crimson flex items-center gap-2"><i class="fas fa-phone w-4 text-slate-400"></i> 24x7 Contact</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden sm:flex items-center space-x-3">
+                    <a href="#donate" class="bg-crimson hover:bg-red-600 text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-crimson/30 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fas fa-heart text-sm"></i> Donate Now
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-darkcard px-4 pt-3 pb-6 max-h-[80vh] overflow-y-auto">
+            <div class="mb-4">
+                <input type="text" id="mobile-search" onkeyup="handleGlobalSearchMobile()" placeholder="Search cause or page..." class="w-full bg-slate-100 dark:bg-slate-800 text-xs px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                <div id="mobile-search-results" class="hidden bg-slate-50 dark:bg-slate-800 p-2 rounded-xl mt-2 border border-slate-200 dark:border-slate-700"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                <a href="#home" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🏠 Home</a>
+                <a href="#about" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">ℹ️ About Us</a>
+                <a href="#food-drive" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🍲 Food Drive</a>
+                <a href="#clothes-drive" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🧥 Clothes Drive</a>
+                <a href="#tree-plantation" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🌱 Tree Plantation</a>
+                <a href="#flood-relief" onclick="closeMobileMenu()" class="p-2 rounded bg-red-100 text-crimson dark:bg-red-950 font-bold">🚨 Flood SOS</a>
+                <a href="#women-safety" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🛡️ Women Safety</a>
+                <a href="#education" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">📚 Education</a>
+                <a href="#healthcare" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🩺 Medical Camps</a>
+                <a href="#clean-water" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">💧 Clean Water</a>
+                <a href="#elder-care" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">👴 Elder Dignity</a>
+                <a href="#skill-dev" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🛠️ Skill Center</a>
+                <a href="#animal-welfare" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🐾 Animal Rescue</a>
+                <a href="#sanitation" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🧹 Sanitation</a>
+                <a href="#impact-stories" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🌟 Impact Wall</a>
+                <a href="#volunteer" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">🤝 Volunteer</a>
+                <a href="#donate" onclick="closeMobileMenu()" class="p-2 rounded bg-amber-100 text-slate-900 font-bold">💳 Donate & 80G</a>
+                <a href="#events" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">📅 Events</a>
+                <a href="#blog" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">📰 Field News</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="p-2 rounded bg-slate-100 dark:bg-slate-800">📞 Contact Us</a>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                <button onclick="toggleDarkMode()" class="text-xs bg-slate-200 dark:bg-slate-700 px-3 py-1.5 rounded-lg">Toggle Theme</button>
+                <a href="#donate" onclick="closeMobileMenu()" class="text-xs font-bold text-white bg-crimson px-4 py-2 rounded-lg">Donate Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dynamic Breadcrumb Banner -->
+    <div id="breadcrumb-bar" class="hidden bg-slate-100 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 py-2.5 px-4 sm:px-8 text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto flex items-center space-x-2">
+            <a href="#home" class="hover:text-crimson"><i class="fas fa-home"></i> Home</a>
+            <span>/</span>
+            <span id="breadcrumb-current" class="font-bold text-slate-800 dark:text-slate-200 capitalize">Page</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER - ROUTED WEBPAGES (20 VIEWS) -->
+    <main class="flex-grow">
+
+        <!-- PAGE 1: HOME PAGE -->
+        <section id="view-home" class="page-view">
+            <!-- Hero Carousel / Banner -->
+            <div class="relative bg-navy text-white overflow-hidden py-16 md:py-24">
+                <div class="absolute inset-0 z-0 opacity-30 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1600&auto=format&fit=crop');"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-transparent z-0"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <span class="inline-block bg-crimson/20 border border-crimson/40 text-crimson dark:text-red-300 font-bold text-xs uppercase px-3 py-1 rounded-full tracking-wider"><i class="fas fa-heart text-xs mr-1"></i> Hope Alive Foundation</span>
+                        <h1 class="text-3xl md:text-5xl lg:text-6xl font-black font-serif tracking-tight leading-tight">
+                            No One Goes Hungry. <br><span class="text-amber">No One Stands Alone.</span>
+                        </h1>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                            Every single day, thousands of children, elders, and families face hunger, harsh winters, and sudden natural disasters. We bridges the gap between those who can give and those who urgently need hope.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <a href="#donate" class="bg-crimson hover:bg-red-600 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-crimson/40 transition-all flex items-center gap-2">
+                                <i class="fas fa-bowl-food text-lg"></i> Feed a Hungry Child ($1 = 3 Meals)
+                            </a>
+                            <a href="#flood-relief" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-xl border border-white/20 backdrop-blur transition flex items-center gap-2">
+                                <i class="fas fa-shield-cat text-lg text-amber"></i> Request Flood Emergency Help
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Quick Impact Stats Card -->
+                    <div class="glass p-8 rounded-3xl text-slate-800 dark:text-white border border-white/30 shadow-2xl relative">
+                        <div class="absolute -top-4 -right-4 bg-amber text-slate-900 font-black text-xs px-3 py-1.5 rounded-full shadow-lg">
+                            Live 2026 Metrics
+                        </div>
+                        <h3 class="text-xl font-bold font-serif mb-6 text-navy dark:text-white border-b pb-3 border-slate-200 dark:border-slate-700">Live Impact Counter</h3>
+                        <div class="grid grid-cols-2 gap-6 text-center">
+                            <div class="p-4 bg-slate-100/80 dark:bg-slate-800/80 rounded-2xl">
+                                <i class="fas fa-utensils text-crimson text-2xl mb-2"></i>
+                                <span class="block text-2xl md:text-3xl font-black text-navy dark:text-white" id="counter-meals">54,820</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase">Hot Meals Served</span>
+                            </div>
+                            <div class="p-4 bg-slate-100/80 dark:bg-slate-800/80 rounded-2xl">
+                                <i class="fas fa-tree text-teal text-2xl mb-2"></i>
+                                <span class="block text-2xl md:text-3xl font-black text-navy dark:text-white" id="counter-trees">12,450</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase">Trees Planted</span>
+                            </div>
+                            <div class="p-4 bg-slate-100/80 dark:bg-slate-800/80 rounded-2xl">
+                                <i class="fas fa-hand-holding-hand text-amber text-2xl mb-2"></i>
+                                <span class="block text-2xl md:text-3xl font-black text-navy dark:text-white" id="counter-rescued">8,910</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase">Flood Victims Rescued</span>
+                            </div>
+                            <div class="p-4 bg-slate-100/80 dark:bg-slate-800/80 rounded-2xl">
+                                <i class="fas fa-graduation-cap text-indigo-500 text-2xl mb-2"></i>
+                                <span class="block text-2xl md:text-3xl font-black text-navy dark:text-white" id="counter-kids">3,200</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase">Kids Schooled</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Emergency Drives Grid -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-crimson font-bold text-xs uppercase tracking-widest block mb-2">Urgent Need For Action</span>
+                    <h2 class="text-3xl font-black font-serif text-navy dark:text-white">Active Emergency Causes</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-2">These campaigns urgently require your support right now. Every dollar directly reaches the field.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Cause 1 -->
+                    <div class="bg-white dark:bg-darkcard rounded-3xl overflow-hidden shadow-xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between group hover:shadow-2xl transition duration-300">
+                        <div>
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Food Relief">
+                                <span class="absolute top-3 right-3 bg-crimson text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full shadow">82% Funded</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold font-serif mb-2 text-navy dark:text-white">Midnight Hunger Relief Patrol</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4">Distributing warm cooked meals every night to street dwellers and homeless families under flyovers.</p>
+                                <div class="space-y-1 mb-4">
+                                    <div class="flex justify-between text-xs font-semibold">
+                                        <span>Raised: $41,200</span>
+                                        <span class="text-slate-500">Goal: $50,000</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-crimson h-full rounded-full" style="width: 82%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <a href="#food-drive" class="block text-center w-full bg-slate-100 dark:bg-slate-800 hover:bg-crimson hover:text-white text-slate-800 dark:text-white font-bold py-2.5 rounded-xl transition text-xs">Support Food Drive</a>
+                        </div>
+                    </div>
+
+                    <!-- Cause 2 -->
+                    <div class="bg-white dark:bg-darkcard rounded-3xl overflow-hidden shadow-xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between group hover:shadow-2xl transition duration-300">
+                        <div>
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Tree Plantation">
+                                <span class="absolute top-3 right-3 bg-teal text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full shadow">65% Funded</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold font-serif mb-2 text-navy dark:text-white">Urban Forest Green Belt Drive</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4">Planting native trees in degraded urban slums and schoolyards to fight extreme heatwaves and pollution.</p>
+                                <div class="space-y-1 mb-4">
+                                    <div class="flex justify-between text-xs font-semibold">
+                                        <span>Raised: $13,000</span>
+                                        <span class="text-slate-500">Goal: $20,000</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-teal h-full rounded-full" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <a href="#tree-plantation" class="block text-center w-full bg-slate-100 dark:bg-slate-800 hover:bg-teal hover:text-white text-slate-800 dark:text-white font-bold py-2.5 rounded-xl transition text-xs">Plant a Tree Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Cause 3 -->
+                    <div class="bg-white dark:bg-darkcard rounded-3xl overflow-hidden shadow-xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between group hover:shadow-2xl transition duration-300">
+                        <div>
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Flood Relief">
+                                <span class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold uppercase px-2.5 py-1 rounded-full shadow animate-pulse">Critical Emergency</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold font-serif mb-2 text-navy dark:text-white">Assam & Bihar Flood Rescue</h3>
+                                <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4">Providing boat rescue operations, water purification tablets, dry ration kits, and emergency shelters.</p>
+                                <div class="space-y-1 mb-4">
+                                    <div class="flex justify-between text-xs font-semibold">
+                                        <span>Raised: $68,500</span>
+                                        <span class="text-slate-500">Goal: $75,000</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-crimson h-full rounded-full" style="width: 91%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <a href="#flood-relief" class="block text-center w-full bg-crimson hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition text-xs">Send Emergency Kit</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Impact Calculator Section -->
+            <div class="bg-slate-100 dark:bg-slate-800/50 py-16 border-y border-slate-200 dark:border-slate-800">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <span class="text-teal font-bold text-xs uppercase tracking-widest block mb-2">Interactive Calculator</span>
+                    <h2 class="text-3xl font-black font-serif text-navy dark:text-white mb-4">See What Your Contribution Achieves</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mb-8">Drag the slider to see how even a small amount translates into direct life-saving relief.</p>
+
+                    <div class="bg-white dark:bg-darkcard p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700">
+                        <div class="mb-8">
+                            <label for="impact-slider" class="text-xs font-bold uppercase text-slate-500 block mb-2">Choose Contribution Amount</label>
+                            <div class="flex items-center justify-center space-x-2 text-4xl font-black text-crimson mb-4">
+                                <span>$</span>
+                                <span id="impact-amount-display">25</span>
+                            </div>
+                            <input type="range" id="impact-slider" min="5" max="200" step="5" value="25" oninput="updateImpactCalc(this.value)" class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-crimson">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                                <i class="fas fa-bowl-rice text-crimson text-2xl mb-2"></i>
+                                <span class="block text-2xl font-bold text-navy dark:text-white" id="calc-meals">75</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">Warm Nutritious Meals</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                                <i class="fas fa-tree text-teal text-2xl mb-2"></i>
+                                <span class="block text-2xl font-bold text-navy dark:text-white" id="calc-trees">5</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">Trees Planted & Nursed</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                                <i class="fas fa-kit-medical text-amber text-2xl mb-2"></i>
+                                <span class="block text-2xl font-bold text-navy dark:text-white" id="calc-kits">1</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">Flood Survival Family Kit</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <a href="#donate" class="inline-block bg-crimson text-white font-bold px-8 py-3 rounded-xl shadow-lg hover:bg-red-600 transition text-sm">
+                                Donate <span id="calc-btn-amount">$25</span> Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 2: ABOUT US & TRANSPARENCY -->
+        <section id="view-about" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-crimson font-bold text-xs uppercase tracking-widest block mb-2">Who We Are</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Our Journey & 100% Transparency</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3 leading-relaxed">
+                        Founded in 2018 in a small community kitchen, Hope Alive Foundation has grown into a verified non-profit operating across 12 disaster-prone and socio-economically marginalized regions.
+                    </p>
+                </div>
+
+                <!-- Mission / Vision Cards -->
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <div class="bg-navy text-white p-8 rounded-3xl shadow-xl border border-navy">
+                        <i class="fas fa-bullseye text-amber text-3xl mb-4"></i>
+                        <h3 class="text-2xl font-bold font-serif mb-3">Our Core Mission</h3>
+                        <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                            To eradicate systemic hunger, provide instant emergency disaster relief, empower marginalized women, protect innocent street animals, and foster green sustainability through community-led direct action.
+                        </p>
+                    </div>
+                    <div class="bg-teal text-white p-8 rounded-3xl shadow-xl border border-teal">
+                        <i class="fas fa-eye text-emerald-200 text-3xl mb-4"></i>
+                        <h3 class="text-2xl font-bold font-serif mb-3">Our Vision 2030</h3>
+                        <p class="text-slate-100 text-xs md:text-sm leading-relaxed">
+                            A world where no person sleeps on an empty stomach, no family is left helpless during natural calamities, and every child receives quality education regardless of economic status.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Financial Transparency Breakdown Chart Simulation -->
+                <div class="bg-white dark:bg-darkcard rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-800 mb-16">
+                    <h2 class="text-2xl font-bold font-serif text-navy dark:text-white mb-2 text-center">Where Every Dollar Goes (Audited 2025-2026)</h2>
+                    <p class="text-center text-xs text-slate-500 mb-8">We take pride in maintaining 88%+ direct field allocation efficiency.</p>
+
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-crimson"><i class="fas fa-circle text-[10px]"></i> Direct Relief & Field Programs (88%)</span>
+                                    <span>$880,000</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-crimson h-full rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-navy dark:text-blue-400"><i class="fas fa-circle text-[10px]"></i> Emergency Logistics & Storage (7%)</span>
+                                    <span>$70,000</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-navy dark:bg-blue-500 h-full rounded-full" style="width: 7%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-amber"><i class="fas fa-circle text-[10px]"></i> Governance & Admin Costs (3%)</span>
+                                    <span>$30,000</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-amber h-full rounded-full" style="width: 3%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-teal"><i class="fas fa-circle text-[10px]"></i> Fundraising & Tech Operations (2%)</span>
+                                    <span>$20,000</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-teal h-full rounded-full" style="width: 2%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 text-center">
+                            <i class="fas fa-file-contract text-4xl text-crimson mb-3"></i>
+                            <h4 class="font-bold text-sm text-navy dark:text-white mb-2">Audited Financial Reports</h4>
+                            <p class="text-xs text-slate-500 mb-4">Download official KPMG audited financial statements and annual government tax filings.</p>
+                            <button onclick="showToast('Downloading Annual Audit Report (PDF)...')" class="bg-navy hover:bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+                                <i class="fas fa-download mr-1"></i> Download 2025 Audit (PDF)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leadership Team -->
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold font-serif text-navy dark:text-white">Meet Our Core Leadership</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-2xl shadow border border-slate-100 dark:border-slate-800 text-center">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-crimson" alt="Founder">
+                        <h4 class="font-bold text-base text-navy dark:text-white">Dr. Aristha Roy</h4>
+                        <span class="text-xs text-crimson font-semibold">Founder & Executive Director</span>
+                        <p class="text-xs text-slate-500 mt-2">12+ years in disaster relief management and public health initiatives.</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-2xl shadow border border-slate-100 dark:border-slate-800 text-center">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=300&auto=format&fit=crop" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-navy" alt="Operations">
+                        <h4 class="font-bold text-base text-navy dark:text-white">Vikramaditya Sharma</h4>
+                        <span class="text-xs text-navy dark:text-blue-400 font-semibold">Head of Field Operations</span>
+                        <p class="text-xs text-slate-500 mt-2">Former Army officer leading rapid response disaster rescue squads.</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-2xl shadow border border-slate-100 dark:border-slate-800 text-center">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300&auto=format&fit=crop" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-teal" alt="Volunteer Lead">
+                        <h4 class="font-bold text-base text-navy dark:text-white">Sunita Banerjee</h4>
+                        <span class="text-xs text-teal font-semibold">Director of Women Empowerment</span>
+                        <p class="text-xs text-slate-500 mt-2">Social activist championing vocational training & legal support.</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-2xl shadow border border-slate-100 dark:border-slate-800 text-center">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-amber" alt="Youth Lead">
+                        <h4 class="font-bold text-base text-navy dark:text-white">Meera Patel</h4>
+                        <span class="text-xs text-amber font-semibold">Youth Volunteer Coordinator</span>
+                        <p class="text-xs text-slate-500 mt-2">Coordinating 4,500+ college student volunteers nationwide.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 3: FOOD FOR ALL (HUNGER RELIEF DRIVE) -->
+        <section id="view-food-drive" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <span class="bg-crimson/10 text-crimson font-bold text-xs uppercase px-3 py-1 rounded-full">Hunger Relief Initiative</span>
+                        <h1 class="text-4xl font-black font-serif text-navy dark:text-white mt-3 mb-4">No Stomach Should Cry in the Dark</h1>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
+                            Every night in urban centers, tons of food go to waste while thousands of homeless elders, street children, and daily wage workers go to sleep with unbearable hunger pangs. Our mobile community kitchens cook fresh, hygienic, warm meals 365 days a year.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 text-xs font-semibold mb-6">
+                            <div class="bg-amber/10 p-3 rounded-xl border border-amber/30 text-slate-800 dark:text-slate-200">
+                                <i class="fas fa-utensils text-amber mr-1"></i> $1 = 3 Warm Meals
+                            </div>
+                            <div class="bg-teal/10 p-3 rounded-xl border border-teal/30 text-slate-800 dark:text-slate-200">
+                                <i class="fas fa-truck text-teal mr-1"></i> 14 Mobile Vans
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop" alt="Food Distribution" class="w-full h-96 object-cover">
+                    </div>
+                </div>
+
+                <!-- Sponsor a Meal Widget -->
+                <div class="bg-white dark:bg-darkcard rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-800 mb-16">
+                    <h3 class="text-2xl font-bold font-serif text-navy dark:text-white mb-6 text-center">Sponsor Community Meal Drive</h3>
+                    <div class="grid sm:grid-cols-3 gap-6 mb-8">
+                        <div onclick="selectSponsorOption(this, 10)" class="meal-card cursor-pointer bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-crimson transition text-center">
+                            <span class="text-xs uppercase font-bold text-slate-400">Feed 30 People</span>
+                            <div class="text-3xl font-black text-crimson my-2">$10</div>
+                            <p class="text-xs text-slate-500">Provides hot rice, lentils, vegetables & clean water.</p>
+                        </div>
+                        <div onclick="selectSponsorOption(this, 25)" class="meal-card cursor-pointer bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl border-2 border-crimson transition text-center shadow-lg">
+                            <span class="text-xs uppercase font-bold text-crimson">Most Popular</span>
+                            <div class="text-3xl font-black text-crimson my-2">$25</div>
+                            <p class="text-xs text-slate-500">Feeds 75 people + nutritious milk for street kids.</p>
+                        </div>
+                        <div onclick="selectSponsorOption(this, 100)" class="meal-card cursor-pointer bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-crimson transition text-center">
+                            <span class="text-xs uppercase font-bold text-slate-400">Full Mobile Van Drive</span>
+                            <div class="text-3xl font-black text-crimson my-2">$100</div>
+                            <p class="text-xs text-slate-500">Sponsors an entire evening distribution drive for 300+ souls.</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <a href="#donate" class="bg-crimson text-white font-bold px-8 py-3.5 rounded-xl hover:bg-red-600 transition shadow-lg text-sm">Proceed to Sponsor Meals</a>
+                    </div>
+                </div>
+
+                <!-- Request Meal Distribution Form -->
+                <div class="bg-slate-100 dark:bg-slate-800/80 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 max-w-3xl mx-auto">
+                    <h3 class="text-xl font-bold font-serif text-navy dark:text-white mb-2"><i class="fas fa-map-pin text-crimson mr-2"></i> Request Meal Van in Your Locality</h3>
+                    <p class="text-xs text-slate-500 mb-6">Know a cluster of homeless individuals or a destitute slum? Inform our field team.</p>
+                    <form onsubmit="handleMealRequest(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Your Name" required class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            <input type="tel" placeholder="Phone Number" required class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                        </div>
+                        <input type="text" placeholder="Slum / Area Location Address & City" required class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                        <textarea rows="3" placeholder="Estimated number of hungry people & details..." class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full"></textarea>
+                        <button type="submit" class="bg-navy text-white font-bold px-6 py-2.5 rounded-xl text-xs hover:bg-slate-900 transition w-full">Submit Locality Request</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 4: WARMTH & CLOTHING DRIVE -->
+        <section id="view-clothes-drive" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-amber font-bold text-xs uppercase tracking-widest block mb-2">Winter Blanket & Clothes Drive</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Protecting Dignity Against Freezing Winters</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Every winter, severe cold snaps take hundreds of lives among homeless street dwellers. Our Dignity Cloth Bank ensures everyone has warm, clean wearable clothes and heavy blankets.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-800 text-center">
+                        <div class="w-16 h-16 bg-amber/20 text-amber rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fas fa-mattress-pillow"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-navy dark:text-white mb-2">Heavy Winter Blankets</h3>
+                        <p class="text-xs text-slate-500 mb-4">$5 provides a thick thermal blanket that lasts multiple winter seasons.</p>
+                        <a href="#donate" class="text-xs font-bold text-crimson hover:underline">Donate Blankets &rarr;</a>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-800 text-center">
+                        <div class="w-16 h-16 bg-teal/20 text-teal rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fas fa-shoe-prints"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-navy dark:text-white mb-2">Shoe & Footwear Bank</h3>
+                        <p class="text-xs text-slate-500 mb-4">Providing sturdy footwear for children walking barefoot to street schools.</p>
+                        <a href="#donate" class="text-xs font-bold text-teal hover:underline">Sponsor Shoes &rarr;</a>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-800 text-center">
+                        <div class="w-16 h-16 bg-navy/20 text-navy dark:text-blue-400 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-navy dark:text-white mb-2">Dignity Open Market</h3>
+                        <p class="text-xs text-slate-500 mb-4">Slum residents choose their own clothes with dignity using free tokens.</p>
+                        <a href="#volunteer" class="text-xs font-bold text-navy dark:text-blue-400 hover:underline">Volunteer at Market &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Request Doorstep Pickup Form -->
+                <div class="bg-slate-100 dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 max-w-3xl mx-auto">
+                    <h3 class="text-xl font-bold font-serif text-navy dark:text-white mb-2"><i class="fas fa-truck-ramp-box text-amber mr-2"></i> Schedule Home Pickup for Old Clothes</h3>
+                    <p class="text-xs text-slate-500 mb-6">Have gently used wearable clothes, jackets, or blankets lying at home? We pick them up for free!</p>
+                    <form onsubmit="handleClothesPickup(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Donor Full Name" required class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            <input type="tel" placeholder="Mobile Number" required class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                        </div>
+                        <input type="text" placeholder="Full Pickup Address with Pincode" required class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <select class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                                <option>Approx Bags (1-2 Bags)</option>
+                                <option>Medium (3-5 Bags)</option>
+                                <option>Bulk Drive (6+ Bags)</option>
+                            </select>
+                            <input type="date" required class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                        </div>
+                        <button type="submit" class="bg-amber text-slate-900 font-bold px-6 py-3 rounded-xl text-xs hover:bg-amber-600 transition w-full shadow">Confirm Pickup Schedule</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 5: TREE PLANTATION (GREEN EARTH) -->
+        <section id="view-tree-plantation" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-teal font-bold text-xs uppercase tracking-widest block mb-2">Green Earth Campaign</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Plant a Tree, Leave a Living Legacy</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Fighting urban heat islands and climate change. Every tree planted is geo-tagged and nurtured by local eco-guardians for 3 years.</p>
+                </div>
+
+                <!-- Interactive Virtual Tree Plantation Simulator -->
+                <div class="bg-white dark:bg-darkcard rounded-3xl p-8 shadow-xl border border-teal/20 mb-16 max-w-4xl mx-auto">
+                    <div class="text-center mb-8">
+                        <span class="bg-teal/10 text-teal font-bold text-xs px-3 py-1 rounded-full uppercase">Interactive Simulator</span>
+                        <h2 class="text-2xl font-bold font-serif text-navy dark:text-white mt-2">Plant a Virtual Tree & Dedicate It</h2>
+                    </div>
+
+                    <form onsubmit="handleVirtualTreePlant(event)" class="grid md:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Select Tree Species</label>
+                                <select id="tree-type" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-xs">
+                                    <option value="Neem Tree (Medicinal & Air Purifier)">🌿 Neem Tree - $5</option>
+                                    <option value="Banyan Tree (Shade & Lifespan)">🌳 Sacred Banyan - $10</option>
+                                    <option value="Mango Tree (Fruit & Wildlife)">🥭 Alphonso Mango - $8</option>
+                                    <option value="Peepal Tree (High Oxygen Generation)">🍃 Peepal Oxygen Tree - $6</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Dedication Name / Memory</label>
+                                <input type="text" id="tree-dedication" placeholder="e.g. In memory of Grandpa John" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-xs">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Your Name (Planter)</label>
+                                <input type="text" id="tree-planter" placeholder="Your Full Name" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-xs">
+                            </div>
+                            <button type="submit" class="w-full bg-teal hover:bg-emerald-600 text-white font-bold py-3.5 rounded-xl transition shadow text-xs uppercase tracking-wider">
+                                <i class="fas fa-seedling mr-1"></i> Plant Tree Now
+                            </button>
+                        </div>
+
+                        <!-- Live Visual Seedling Output Container -->
+                        <div id="tree-growth-container" class="bg-teal/5 dark:bg-slate-800/80 rounded-2xl p-6 text-center border border-teal/20 min-h-[260px] flex flex-col items-center justify-center">
+                            <div id="tree-anim-icon" class="text-6xl text-teal mb-3 transform transition hover:scale-110">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h4 id="tree-status-title" class="font-bold text-navy dark:text-white text-base">Virtual Tree Garden</h4>
+                            <p id="tree-status-desc" class="text-xs text-slate-500 mt-1">Fill the details on the left to plant your tree seedling live and view certificate!</p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Live Forest Wall -->
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold font-serif text-navy dark:text-white">Recent Digital Sapling Dedicated Wall</h3>
+                </div>
+                <div id="forest-wall" class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white dark:bg-darkcard p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center space-x-3">
+                        <i class="fas fa-tree text-teal text-2xl"></i>
+                        <div>
+                            <span class="block text-xs font-bold text-navy dark:text-white">Sacred Banyan</span>
+                            <span class="block text-[10px] text-slate-500">By Rahul S. for Clean Air</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center space-x-3">
+                        <i class="fas fa-leaf text-teal text-2xl"></i>
+                        <div>
+                            <span class="block text-xs font-bold text-navy dark:text-white">Neem Tree</span>
+                            <span class="block text-[10px] text-slate-500">By Priya M. (In Memory of Mother)</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center space-x-3">
+                        <i class="fas fa-seedling text-teal text-2xl"></i>
+                        <div>
+                            <span class="block text-xs font-bold text-navy dark:text-white">Mango Sapling</span>
+                            <span class="block text-[10px] text-slate-500">By Green Earth Club</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center space-x-3">
+                        <i class="fas fa-tree text-teal text-2xl"></i>
+                        <div>
+                            <span class="block text-xs font-bold text-navy dark:text-white">Peepal Oxygen Tree</span>
+                            <span class="block text-[10px] text-slate-500">By Aarav K.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 6: DISASTER & FLOOD EMERGENCY RELIEF -->
+        <section id="view-flood-relief" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-red-600 text-white rounded-3xl p-8 shadow-2xl mb-12 relative overflow-hidden">
+                    <div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <span class="bg-white text-red-600 font-black text-[10px] uppercase px-3 py-1 rounded-full tracking-widest">Rapid Response Squad</span>
+                            <h1 class="text-3xl md:text-5xl font-black font-serif mt-3 mb-4">Flood & Calamity Rescue Helpline</h1>
+                            <p class="text-red-100 text-xs md:text-sm leading-relaxed mb-6">
+                                Our motorboat rescue teams, paramedics, and food ration distribution squads are deployed in active inundation zones.
+                            </p>
+                            <div class="flex items-center space-x-4">
+                                <a href="tel:18004673767" class="bg-white text-red-600 font-black px-6 py-3 rounded-xl shadow hover:bg-slate-100 transition text-sm flex items-center gap-2">
+                                    <i class="fas fa-phone-volume text-lg"></i> Call SOS: 1800-HOPE-SOS
+                                </a>
+                            </div>
+                        </div>
+                        <div class="bg-black/30 p-6 rounded-2xl border border-white/20">
+                            <h3 class="font-bold text-base mb-3"><i class="fas fa-box-open mr-2 text-amber"></i> Emergency Relief Kit Contents ($30)</h3>
+                            <ul class="space-y-2 text-xs text-red-100">
+                                <li>✔ 15 Days Dry Ration (Rice, Pulses, Biscuits)</li>
+                                <li>✔ 100 Water Purification Tablets (AquaTabs)</li>
+                                <li>✔ Waterproof Tarpaulin Shelter Sheet</li>
+                                <li>✔ Hygiene & Sanitary Kit + First Aid</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Emergency SOS Request Modal / Form -->
+                <div class="bg-white dark:bg-darkcard rounded-3xl p-8 shadow-xl border border-red-200 dark:border-red-900/50 max-w-3xl mx-auto">
+                    <div class="text-center mb-6">
+                        <span class="text-red-600 font-bold text-xs uppercase tracking-widest">Trapped Family Request</span>
+                        <h2 class="text-2xl font-bold font-serif text-navy dark:text-white mt-1">Submit SOS Emergency Rescue Location</h2>
+                    </div>
+
+                    <form onsubmit="handleSOSRequest(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Contact Name</label>
+                                <input type="text" required placeholder="Full Name" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Active Mobile Number</label>
+                                <input type="tel" required placeholder="Phone Number" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Flooded Area / District / GPS Landmark</label>
+                            <input type="text" required placeholder="e.g. Village Rampur, Near Old Temple, Darbhanga Bihar" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Trapped People Count</label>
+                                <input type="number" min="1" value="4" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Urgency Level</label>
+                                <select class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                                    <option>🚨 Critical - Water rising on roof</option>
+                                    <option>⚠️ Urgent - Need Drinking Water & Ration</option>
+                                    <option>🩹 Medical Attention Required</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-3.5 rounded-xl transition shadow text-xs uppercase tracking-wider">
+                            Dispatch Rescue Alert To Local Squad
+                        </button>
+                    </form>
+
+                    <!-- Live Dispatch Status Simulation Panel -->
+                    <div id="sos-status-panel" class="hidden mt-6 p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-2xl">
+                        <div class="flex items-center space-x-3 text-red-700 dark:text-red-300 font-bold text-xs">
+                            <i class="fas fa-spinner fa-spin text-base"></i>
+                            <span>Rescue Ticket #SOS-9042 Generated. Field Squad #04 Dispatched!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 7: WOMEN SAFETY & EMPOWERMENT -->
+        <section id="view-women-safety" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-purple-600 font-bold text-xs uppercase tracking-widest block mb-2">Sakhi Empowerment Network</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Women Safety, Self-Defense & Livelihood</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Empowering women with free legal protection, 24/7 emergency distress hotlines, self-defense training, and vocational tailoring centers.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-800">
+                        <i class="fas fa-shield-cat text-purple-600 text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg text-navy dark:text-white mb-2">Free Self-Defense Workshops</h3>
+                        <p class="text-xs text-slate-500 mb-4">Weekly practical physical protection sessions conducted by black-belt instructors in colleges and slums.</p>
+                        <button onclick="showToast('Registered for upcoming Sunday workshop!')" class="bg-purple-600 text-white text-xs font-bold px-4 py-2 rounded-xl">Register for Workshop</button>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-800">
+                        <i class="fas fa-scale-balanced text-purple-600 text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg text-navy dark:text-white mb-2">Legal Aid & Counseling</h3>
+                        <p class="text-xs text-slate-500 mb-4">Free confidential legal advice and shelter assistance for domestic violence and workplace harassment victims.</p>
+                        <a href="#contact" class="text-xs font-bold text-purple-600 hover:underline">Connect with Legal Aid &rarr;</a>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-800">
+                        <i class="fas fa-scissors text-purple-600 text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg text-navy dark:text-white mb-2">Sakhi Vocational Store</h3>
+                        <p class="text-xs text-slate-500 mb-4">Support artisan women by purchasing handmade jute bags, stitching apparel, and handicrafts.</p>
+                        <a href="#donate" class="text-xs font-bold text-purple-600 hover:underline">Sponsor Artisan Micro-Loan &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 8: SHIKSHA ABIYAN (CHILD EDUCATION) -->
+        <section id="view-education" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <span class="text-indigo-500 font-bold text-xs uppercase tracking-widest block mb-2">Shiksha Abhiyan</span>
+                        <h1 class="text-4xl font-black font-serif text-navy dark:text-white mb-4">Every Child Deserves a Pen, Book & Dream</h1>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-6">
+                            We operate street schools under bridges and digital smart classrooms in slum clusters to bring dropouts back into formal schooling.
+                        </p>
+                        <div class="p-4 bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-900 dark:text-indigo-200 font-semibold mb-6">
+                            🎓 $15/month sponsors a street child's complete school kit (Uniform, Books, School Bag & Mid-Day Meal).
+                        </div>
+                        <a href="#donate" class="bg-indigo-600 text-white font-bold px-6 py-3 rounded-xl text-xs hover:bg-indigo-700 transition shadow">Sponsor a Child's Education</a>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=800&auto=format&fit=crop" class="rounded-3xl shadow-2xl h-80 w-full object-cover" alt="Child Education">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 9: HEALTHCARE & MOBILE MEDICAL CAMPS -->
+        <section id="view-healthcare" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-rose-500 font-bold text-xs uppercase tracking-widest block mb-2">Mobile Medical Vans</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Healthcare at the Doorstep of Destitution</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Free doctor consultations, health checkups, diabetic screenings, and lifesaving medicines distribution in rural and slum areas.</p>
+                </div>
+
+                <!-- Interactive Emergency Blood Donor Search Widget -->
+                <div class="bg-white dark:bg-darkcard rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-800 mb-16 max-w-4xl mx-auto">
+                    <div class="text-center mb-6">
+                        <span class="bg-rose-100 text-rose-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Emergency Network</span>
+                        <h3 class="text-2xl font-bold font-serif text-navy dark:text-white mt-2">Instant Volunteer Blood Donor Search</h3>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Select Blood Group</label>
+                            <select id="blood-group-select" onchange="filterBloodDonors()" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-xs font-bold">
+                                <option value="ALL">All Blood Groups</option>
+                                <option value="O+">O Positive (O+)</option>
+                                <option value="O-">O Negative (O-) Universal</option>
+                                <option value="A+">A Positive (A+)</option>
+                                <option value="B+">B Positive (B+)</option>
+                                <option value="AB+">AB Positive (AB+)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 uppercase block mb-1">City / Region</label>
+                            <select class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-xs font-bold">
+                                <option>All Regions</option>
+                                <option>Delhi NCR</option>
+                                <option>Mumbai</option>
+                                <option>Patna</option>
+                                <option>Kolkata</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="filterBloodDonors()" class="w-full bg-rose-600 text-white font-bold py-3 rounded-xl text-xs hover:bg-rose-700 transition">Search Donors</button>
+                        </div>
+                    </div>
+
+                    <!-- Filtered Blood Donor List Output -->
+                    <div id="donor-results-list" class="space-y-3">
+                        <div class="donor-item bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl flex items-center justify-between border border-slate-200 dark:border-slate-700" data-group="O-">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-10 h-10 bg-rose-600 text-white font-black rounded-full flex items-center justify-center text-xs">O-</span>
+                                <div>
+                                    <h4 class="font-bold text-xs text-navy dark:text-white">Rohan Verma (Verified Donor)</h4>
+                                    <span class="text-[10px] text-slate-500">Delhi NCR • Last donated 4 months ago</span>
+                                </div>
+                            </div>
+                            <button onclick="showToast('Connecting call to Volunteer Rohan...')" class="bg-navy text-white text-xs font-bold px-3 py-1.5 rounded-lg"><i class="fas fa-phone mr-1"></i> Call</button>
+                        </div>
+                        <div class="donor-item bg-slate-50 dark:bg-slate-800 p-4 rounded-2xl flex items-center justify-between border border-slate-200 dark:border-slate-700" data-group="A+">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-10 h-10 bg-rose-600 text-white font-black rounded-full flex items-center justify-center text-xs">A+</span>
+                                <div>
+                                    <h4 class="font-bold text-xs text-navy dark:text-white">Ananya Sen (Verified Donor)</h4>
+                                    <span class="text-[10px] text-slate-500">Kolkata • Ready for immediate hospital dispatch</span>
+                                </div>
+                            </div>
+                            <button onclick="showToast('Connecting call to Volunteer Ananya...')" class="bg-navy text-white text-xs font-bold px-3 py-1.5 rounded-lg"><i class="fas fa-phone mr-1"></i> Call</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 10: JAL SE JEEVAN (CLEAN WATER) -->
+        <section id="view-clean-water" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-blue-500 font-bold text-xs uppercase tracking-widest block mb-2">Jal Se Jeevan</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Clean Drinking Water for Drought Villages</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Installing deep borewell handpumps and bio-sand filters in fluoride-affected villages so young girls don't have to walk 5 miles daily for dirty water.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white dark:bg-darkcard p-8 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800">
+                        <i class="fas fa-faucet-drip text-blue-500 text-4xl mb-4"></i>
+                        <h3 class="text-xl font-bold font-serif text-navy dark:text-white mb-2">Sponsor a Village Handpump</h3>
+                        <p class="text-xs text-slate-500 mb-6">$120 installs a deep water handpump providing clean water for an entire village of 300+ people.</p>
+                        <a href="#donate" class="bg-blue-600 text-white font-bold px-6 py-3 rounded-xl text-xs hover:bg-blue-700 transition">Sponsor Water Pump</a>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-8 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800">
+                        <i class="fas fa-filter text-teal text-4xl mb-4"></i>
+                        <h3 class="text-xl font-bold font-serif text-navy dark:text-white mb-2">Bio-Sand Household Water Filters</h3>
+                        <p class="text-xs text-slate-500 mb-6">$20 provides a permanent sand-and-charcoal water filter for a destitute family home.</p>
+                        <a href="#donate" class="bg-teal text-white font-bold px-6 py-3 rounded-xl text-xs hover:bg-emerald-600 transition">Gift Water Filter</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 11: DIGNITY FOR ELDERS (SENIOR CARE) -->
+        <section id="view-elder-care" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-amber font-bold text-xs uppercase tracking-widest block mb-2">Senior Dignity Initiative</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Adopt a Grandparent: Love & Care in Old Age</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Providing shelter, monthly ration kits, adult diapers, medicines, and youth companionship for abandoned senior citizens.</p>
+                </div>
+                <div class="bg-white dark:bg-darkcard p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 max-w-3xl mx-auto text-center">
+                    <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?q=80&w=800&auto=format&fit=crop" class="w-full h-64 object-cover rounded-2xl mb-6" alt="Elderly Care">
+                    <h3 class="text-2xl font-bold font-serif text-navy dark:text-white mb-2">Monthly Grandparent Care Package</h3>
+                    <p class="text-xs text-slate-500 mb-6">$20/month ensures an abandoned elderly person gets nutritious meals, medicines, and regular doctor checkups.</p>
+                    <a href="#donate" class="bg-amber text-slate-900 font-bold px-8 py-3.5 rounded-xl shadow hover:bg-amber-600 transition text-xs">Adopt a Grandparent Today</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 12: SKILL DEVELOPMENT & LIVELIHOOD -->
+        <section id="view-skill-dev" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-teal font-bold text-xs uppercase tracking-widest block mb-2">Livelihood & Vocational Training</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Breaking Poverty Through Sustainable Skills</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Free computer literacy, coding bootcamps, electrician, plumbing, and micro-entrepreneurship training for youth.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow border border-slate-100 dark:border-slate-800">
+                        <i class="fas fa-laptop-code text-teal text-3xl mb-3"></i>
+                        <h3 class="font-bold text-base text-navy dark:text-white mb-2">Youth Computer Literacy</h3>
+                        <p class="text-xs text-slate-500">3-month practical course in basic computing, typing, and digital accounting.</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow border border-slate-100 dark:border-slate-800">
+                        <i class="fas fa-plug text-teal text-3xl mb-3"></i>
+                        <h3 class="font-bold text-base text-navy dark:text-white mb-2">Electrical & Solar Technician</h3>
+                        <p class="text-xs text-slate-500">Hands-on job-ready trade training with certified job placement placement partner firms.</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow border border-slate-100 dark:border-slate-800">
+                        <i class="fas fa-cash-register text-teal text-3xl mb-3"></i>
+                        <h3 class="font-bold text-base text-navy dark:text-white mb-2">Women Micro-Grants</h3>
+                        <p class="text-xs text-slate-500">Providing small seed capital for women to start local grocery and tea stalls.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 13: ANIMAL WELFARE & RESCUE (PAWS OF HOPE) -->
+        <section id="view-animal-welfare" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-orange-500 font-bold text-xs uppercase tracking-widest block mb-2">Paws of Hope Initiative</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Voice for the Voiceless Street Animals</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Daily street animal feeding drives, mobile injured animal ambulances, reflective anti-accidental collars, and anti-rabies vaccination drives.</p>
+                </div>
+
+                <!-- Report Injured Animal Form -->
+                <div class="bg-white dark:bg-darkcard rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-800 max-w-3xl mx-auto">
+                    <h3 class="text-xl font-bold font-serif text-navy dark:text-white mb-2"><i class="fas fa-paw text-orange-500 mr-2"></i> Report Injured / Sick Street Animal</h3>
+                    <p class="text-xs text-slate-500 mb-6">Found an injured stray dog, cat, or cow on the road? Send an immediate rescue alert.</p>
+                    <form onsubmit="handleAnimalReport(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Your Name" required class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            <input type="tel" placeholder="Your Phone Number" required class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                        </div>
+                        <input type="text" placeholder="Exact Spot Location / Google Map Link" required class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <select class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                                <option>Stray Dog (Accident / Fracture)</option>
+                                <option>Cat / Kitten Injured</option>
+                                <option>Cow / Large Animal Rescue</option>
+                            </select>
+                            <input type="file" onchange="previewAnimalImage(event)" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2 text-xs w-full">
+                        </div>
+                        <div id="animal-img-preview" class="hidden text-center">
+                            <img id="preview-img-tag" src="" class="h-32 rounded-xl mx-auto object-cover border border-slate-300">
+                        </div>
+                        <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl text-xs transition w-full shadow">Dispatch Animal Rescue Ambulance</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 14: CLEANLINESS & SANITATION CAMPAIGN -->
+        <section id="view-sanitation" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-teal font-bold text-xs uppercase tracking-widest block mb-2">Swachh Slum Campaign</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Cleanliness & Community Sanitation</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Building eco-friendly public toilets in underserved slum clusters and conducting weekly volunteer garbage pickup drives.</p>
+                </div>
+                <div class="bg-slate-100 dark:bg-slate-800/80 p-8 rounded-3xl max-w-3xl mx-auto border border-slate-200 dark:border-slate-700 text-center">
+                    <i class="fas fa-broom text-teal text-4xl mb-3"></i>
+                    <h3 class="text-2xl font-bold font-serif text-navy dark:text-white mb-2">Join This Sunday's Slum Drive</h3>
+                    <p class="text-xs text-slate-500 mb-6">We supply gloves, masks, trash bags, and post-drive refreshments. Together we transform open dump yards into community parks.</p>
+                    <a href="#volunteer" class="bg-teal text-white font-bold px-8 py-3 rounded-xl text-xs hover:bg-emerald-600 transition">Register for Sunday Drive</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 15: STORIES OF HOPE (IMPACT WALL) -->
+        <section id="view-impact-stories" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-crimson font-bold text-xs uppercase tracking-widest block mb-2">Transformation Wall</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Real Stories of Restored Dignity</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">See how your generosity changes human lives from despair to thriving self-reliance.</p>
+                </div>
+
+                <!-- Interactive Before & After Story Card -->
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800">
+                        <span class="bg-teal/10 text-teal text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Education & Food</span>
+                        <h3 class="text-xl font-bold font-serif text-navy dark:text-white mt-2 mb-3">Raju: From Ragpicker to Honors Student</h3>
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=400&auto=format&fit=crop" class="rounded-xl h-36 w-full object-cover">
+                                <span class="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded font-bold">BEFORE (2022)</span>
+                            </div>
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=400&auto=format&fit=crop" class="rounded-xl h-36 w-full object-cover">
+                                <span class="absolute bottom-2 left-2 bg-crimson text-white text-[10px] px-2 py-0.5 rounded font-bold">AFTER (2026)</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            "I used to collect plastic bottles at railway stations to feed my younger sister. Hope Alive Foundation enrolled me in their street school and sponsored my computer diploma. Today I work as a digital data associate!"
+                        </p>
+                    </div>
+
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800">
+                        <span class="bg-crimson/10 text-crimson text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Flood Survival</span>
+                        <h3 class="text-xl font-bold font-serif text-navy dark:text-white mt-2 mb-3">Sita Devi: Rebuilding After Assam Deluge</h3>
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?q=80&w=400&auto=format&fit=crop" class="rounded-xl h-36 w-full object-cover">
+                                <span class="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded font-bold">BEFORE</span>
+                            </div>
+                            <div class="relative">
+                                <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=400&auto=format&fit=crop" class="rounded-xl h-36 w-full object-cover">
+                                <span class="absolute bottom-2 left-2 bg-teal text-white text-[10px] px-2 py-0.5 rounded font-bold">AFTER</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            "When floodwaters swept away our mud house, the rescue boat rescued my elderly mother and newborn. Their relief kit kept us alive for 3 weeks until we rebuilt our shelter."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 16: GET INVOLVED & VOLUNTEER -->
+        <section id="view-volunteer" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-navy dark:text-blue-400 font-bold text-xs uppercase tracking-widest block mb-2">Be The Change</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Become a Volunteer & Generate Youth Badge</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Whether you can give 2 hours a week or lead weekend drives, your hands and heart are needed.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-start">
+                    <!-- Volunteer Form -->
+                    <div class="bg-white dark:bg-darkcard p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-xl font-bold font-serif text-navy dark:text-white mb-6">Volunteer Application Form</h3>
+                        <form onsubmit="handleVolunteerSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Full Name</label>
+                                <input type="text" id="vol-name" required placeholder="John Doe" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Email</label>
+                                    <input type="email" required placeholder="john@example.com" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Mobile / WhatsApp</label>
+                                    <input type="tel" required placeholder="+1 234..." class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Primary Skill / Role</label>
+                                    <select id="vol-role" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                                        <option value="Teaching & Education">Teaching & Education</option>
+                                        <option value="Food Distribution Lead">Food Distribution Lead</option>
+                                        <option value="Doctor / Paramedic">Doctor / Paramedic</option>
+                                        <option value="Flood Rescue Squad">Flood Rescue Squad</option>
+                                        <option value="Social Media & Tech">Social Media & Tech</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-500 uppercase block mb-1">City Location</label>
+                                    <input type="text" id="vol-city" required placeholder="e.g. Delhi / Online" class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-navy hover:bg-slate-900 text-white font-bold py-3.5 rounded-xl transition shadow text-xs uppercase tracking-wider">
+                                Register & Generate Official Volunteer Pass
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Interactive Live Volunteer ID Badge Preview -->
+                    <div>
+                        <div class="text-center mb-4">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Live Preview</span>
+                            <h4 class="text-lg font-bold text-navy dark:text-white">Youth Ambassador Pass</h4>
+                        </div>
+
+                        <div id="volunteer-badge-card" class="bg-gradient-to-br from-navy via-slate-900 to-crimson p-6 rounded-3xl text-white shadow-2xl border border-white/20 relative overflow-hidden max-w-sm mx-auto">
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-hand-holding-heart text-amber text-2xl"></i>
+                                    <span class="font-extrabold text-sm tracking-wider">HOPE ALIVE</span>
+                                </div>
+                                <span class="bg-emerald-500 text-slate-950 font-black text-[9px] uppercase px-2 py-0.5 rounded-full">VERIFIED VOLUNTEER</span>
+                            </div>
+
+                            <div class="text-center my-4">
+                                <div class="w-20 h-20 bg-white/20 border-2 border-amber rounded-full mx-auto flex items-center justify-center text-3xl mb-3">
+                                    <i class="fas fa-user-check text-amber"></i>
+                                </div>
+                                <h3 id="badge-name" class="text-xl font-bold font-serif tracking-wide text-white">Your Name</h3>
+                                <span id="badge-role" class="text-xs text-amber font-semibold block mt-0.5">Teaching & Education</span>
+                                <span id="badge-city" class="text-[10px] text-slate-300 uppercase tracking-widest block mt-2">ID: HOPE-2026-VOL</span>
+                            </div>
+
+                            <div class="pt-4 border-t border-white/20 flex justify-between items-center text-[10px] text-slate-300">
+                                <span>Valid Nationwide 2026</span>
+                                <span>Hope Alive Foundation</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button onclick="window.print()" class="bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold px-4 py-2 rounded-xl">
+                                <i class="fas fa-print mr-1"></i> Print Digital Pass
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 17: DONATE & INSTANT 80G TAX-RECEIPT GENERATOR -->
+        <section id="view-donate" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-crimson font-bold text-xs uppercase tracking-widest block mb-2">100% Tax Exempted Donation (80G)</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Your Generosity Saved a Life Today</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">All donations qualify for 50% Tax Exemption under Section 80G. Instant downloadable tax receipt is generated immediately.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Donation Form Widget -->
+                    <div class="lg:col-span-7 bg-white dark:bg-darkcard p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800">
+                        <form onsubmit="handleDonationSubmit(event)" class="space-y-6">
+                            <!-- Tier -->
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Choose Contribution Frequency</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" onclick="setFreq(this, 'One-Time')" class="freq-btn bg-crimson text-white font-bold py-2.5 rounded-xl text-xs">One-Time Gift</button>
+                                    <button type="button" onclick="setFreq(this, 'Monthly')" class="freq-btn bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold py-2.5 rounded-xl text-xs">Monthly Hero</button>
+                                </div>
+                            </div>
+
+                            <!-- Amount Presets -->
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Select Donation Amount ($)</label>
+                                <div class="grid grid-cols-4 gap-2 mb-3">
+                                    <button type="button" onclick="setPresetAmount(10)" class="amt-btn bg-slate-100 dark:bg-slate-800 font-bold py-2.5 rounded-xl text-xs text-navy dark:text-white border border-slate-200 dark:border-slate-700">$10</button>
+                                    <button type="button" onclick="setPresetAmount(25)" class="amt-btn bg-crimson text-white font-bold py-2.5 rounded-xl text-xs shadow">$25</button>
+                                    <button type="button" onclick="setPresetAmount(50)" class="amt-btn bg-slate-100 dark:bg-slate-800 font-bold py-2.5 rounded-xl text-xs text-navy dark:text-white border border-slate-200 dark:border-slate-700">$50</button>
+                                    <button type="button" onclick="setPresetAmount(100)" class="amt-btn bg-slate-100 dark:bg-slate-800 font-bold py-2.5 rounded-xl text-xs text-navy dark:text-white border border-slate-200 dark:border-slate-700">$100</button>
+                                </div>
+                                <input type="number" id="custom-donate-amt" value="25" placeholder="Or enter custom amount in USD" required class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs font-bold text-crimson">
+                            </div>
+
+                            <!-- Cause Selection -->
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Allocate to Specific Cause</label>
+                                <select id="donate-cause" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 text-xs font-semibold">
+                                    <option value="General Emergency Fund">General Emergency Fund (Where Needed Most)</option>
+                                    <option value="Midnight Hunger Relief">Midnight Hunger Relief (Food Drive)</option>
+                                    <option value="Assam & Bihar Flood Disaster">Assam & Bihar Flood Disaster Relief</option>
+                                    <option value="Tree Plantation Green Campaign">Tree Plantation Green Campaign</option>
+                                    <option value="Child Education & Street School">Child Education & Street School</option>
+                                    <option value="Senior Citizen Dignity Care">Senior Citizen Dignity Care</option>
+                                </select>
+                            </div>
+
+                            <!-- Donor Tax Details -->
+                            <div class="space-y-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+                                <h4 class="text-xs font-black uppercase text-navy dark:text-white">Donor Details for Official 80G Tax Receipt</h4>
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <input type="text" id="donor-fullname" placeholder="Donor Full Name" required class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                                    <input type="text" id="donor-pan" placeholder="PAN Card / Tax ID (For Tax Exemption)" required class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full uppercase">
+                                </div>
+                                <input type="email" id="donor-email" placeholder="Email (Receipt will be sent here)" required class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            </div>
+
+                            <!-- Payment Method Simulator -->
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Select Payment Method (Simulation)</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <label class="bg-slate-50 dark:bg-slate-800 border p-3 rounded-xl flex items-center justify-center space-x-2 text-xs font-bold cursor-pointer">
+                                        <input type="radio" name="pay-method" checked> <span>UPI / GPay</span>
+                                    </label>
+                                    <label class="bg-slate-50 dark:bg-slate-800 border p-3 rounded-xl flex items-center justify-center space-x-2 text-xs font-bold cursor-pointer">
+                                        <input type="radio" name="pay-method"> <span>Credit Card</span>
+                                    </label>
+                                    <label class="bg-slate-50 dark:bg-slate-800 border p-3 rounded-xl flex items-center justify-center space-x-2 text-xs font-bold cursor-pointer">
+                                        <input type="radio" name="pay-method"> <span>NetBanking</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-crimson hover:bg-red-600 text-white font-black py-4 rounded-xl shadow-lg transition text-sm uppercase tracking-wider">
+                                Complete Donation & Generate 80G Receipt
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Live Instant Printable 80G Receipt Preview -->
+                    <div class="lg:col-span-5">
+                        <div class="text-center mb-3">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Live 80G Receipt Generator</span>
+                        </div>
+
+                        <div id="printable-receipt" class="bg-white text-slate-900 p-6 rounded-3xl shadow-2xl border-2 border-slate-200 relative text-xs">
+                            <div class="flex justify-between items-start border-b-2 border-navy pb-4 mb-4">
+                                <div>
+                                    <h3 class="font-black text-lg text-navy tracking-tight">HOPE ALIVE FOUNDATION</h3>
+                                    <p class="text-[9px] text-slate-500">Regd No: 80G/2021/NGO-9042 • Govt Tax Exempted</p>
+                                    <p class="text-[9px] text-slate-500">Address: 124 Humanity Way, New Delhi - 110001</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="bg-crimson text-white font-black text-[9px] uppercase px-2 py-0.5 rounded">TAX RECEIPT</span>
+                                    <p class="text-[9px] font-mono mt-1" id="receipt-no">NO: HAF-80G-7821</p>
+                                    <p class="text-[9px] font-mono" id="receipt-date">DATE: Oct 16, 2026</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 mb-6">
+                                <div class="flex justify-between border-b pb-1">
+                                    <span class="text-slate-500">Donor Name:</span>
+                                    <span class="font-bold" id="rcpt-name">Valued Donor</span>
+                                </div>
+                                <div class="flex justify-between border-b pb-1">
+                                    <span class="text-slate-500">PAN / Tax ID:</span>
+                                    <span class="font-mono font-bold" id="rcpt-pan">ABCDE1234F</span>
+                                </div>
+                                <div class="flex justify-between border-b pb-1">
+                                    <span class="text-slate-500">Cause Allocated:</span>
+                                    <span class="font-semibold text-crimson" id="rcpt-cause">General Emergency Fund</span>
+                                </div>
+                                <div class="flex justify-between border-b pb-1 text-sm font-black">
+                                    <span>Amount Donated:</span>
+                                    <span class="text-navy" id="rcpt-amt">$25.00</span>
+                                </div>
+                            </div>
+
+                            <div class="p-3 bg-slate-100 rounded-xl text-[10px] text-slate-600 mb-6 italic">
+                                "Certified that this donation is exempt under Section 80G of the Income Tax Act. Thank you for restoring hope."
+                            </div>
+
+                            <div class="flex justify-between items-end pt-2">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center font-serif text-[8px] text-slate-500 font-bold border border-slate-300">SEAL</div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-serif italic font-bold text-navy block text-xs">Aristha Roy</span>
+                                    <span class="text-[9px] text-slate-500 block">Authorized Trustee Signatory</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button onclick="window.print()" class="bg-navy text-white text-xs font-bold px-6 py-2.5 rounded-xl hover:bg-slate-900 transition">
+                                <i class="fas fa-print mr-1"></i> Print / Download 80G Tax Receipt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 18: EVENTS & FIELD DRIVE CALENDAR -->
+        <section id="view-events" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-amber font-bold text-xs uppercase tracking-widest block mb-2">Field Drive Schedule</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Upcoming Field Drives & Events</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Reserve your spot in our upcoming weekend field initiatives.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Event 1 -->
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="bg-amber/20 text-amber font-bold text-[10px] px-3 py-1 rounded-full uppercase">This Sunday</span>
+                                <span class="text-xs text-slate-400"><i class="fas fa-users mr-1"></i> 14 Seats Left</span>
+                            </div>
+                            <h3 class="text-lg font-bold font-serif text-navy dark:text-white mb-2">Mega 1,000 Sapling Plantation Drive</h3>
+                            <p class="text-xs text-slate-500 mb-4"><i class="fas fa-location-dot text-crimson mr-1"></i> Central Park Slum Perimeter • 8:00 AM</p>
+                        </div>
+                        <button onclick="bookEventSeat(this)" class="w-full bg-navy text-white text-xs font-bold py-2.5 rounded-xl hover:bg-slate-900 transition">RSVP & Book Volunteer Seat</button>
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="bg-crimson/20 text-crimson font-bold text-[10px] px-3 py-1 rounded-full uppercase">Friday Night</span>
+                                <span class="text-xs text-slate-400"><i class="fas fa-users mr-1"></i> 6 Seats Left</span>
+                            </div>
+                            <h3 class="text-lg font-bold font-serif text-navy dark:text-white mb-2">Midnight Street Food Distribution Patrol</h3>
+                            <p class="text-xs text-slate-500 mb-4"><i class="fas fa-location-dot text-crimson mr-1"></i> Old Railway Station Hub • 10:00 PM</p>
+                        </div>
+                        <button onclick="bookEventSeat(this)" class="w-full bg-navy text-white text-xs font-bold py-2.5 rounded-xl hover:bg-slate-900 transition">RSVP & Book Volunteer Seat</button>
+                    </div>
+
+                    <!-- Event 3 -->
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="bg-teal/20 text-teal font-bold text-[10px] px-3 py-1 rounded-full uppercase">Next Saturday</span>
+                                <span class="text-xs text-slate-400"><i class="fas fa-users mr-1"></i> 22 Seats Left</span>
+                            </div>
+                            <h3 class="text-lg font-bold font-serif text-navy dark:text-white mb-2">Free Health Checkup & Dental Camp</h3>
+                            <p class="text-xs text-slate-500 mb-4"><i class="fas fa-location-dot text-crimson mr-1"></i> Sector 4 Community Center • 9:00 AM</p>
+                        </div>
+                        <button onclick="bookEventSeat(this)" class="w-full bg-navy text-white text-xs font-bold py-2.5 rounded-xl hover:bg-slate-900 transition">RSVP & Book Volunteer Seat</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 19: NEWS, BLOGS & FIELD REPORTS -->
+        <section id="view-blog" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-teal font-bold text-xs uppercase tracking-widest block mb-2">Ground Zero Dispatches</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Field Reports & Press Coverage</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Read firsthand journals written by our relief volunteers on the ground.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-darkcard rounded-3xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=600&auto=format&fit=crop" class="h-48 w-full object-cover">
+                        <div class="p-6">
+                            <span class="text-[10px] font-bold text-crimson uppercase">Field Journal • Oct 2026</span>
+                            <h3 class="font-bold text-base text-navy dark:text-white mt-1 mb-2">Navigating Floodwaters to Deliver AquaTabs in Bihar</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">A personal diary account from Boat Captain Vikram as his team reached marooned hamlets...</p>
+                            <a href="#blog" onclick="showToast('Loading full field report article...')" class="text-xs font-bold text-navy dark:text-blue-400 hover:underline">Read Full Story &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-darkcard rounded-3xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=600&auto=format&fit=crop" class="h-48 w-full object-cover">
+                        <div class="p-6">
+                            <span class="text-[10px] font-bold text-teal uppercase">Press Release • Sep 2026</span>
+                            <h3 class="font-bold text-base text-navy dark:text-white mt-1 mb-2">Featured on National News: 50,000 Meals Milestone</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">National media highlights Hope Alive Foundation’s transparent zero-waste kitchen model...</p>
+                            <a href="#blog" onclick="showToast('Loading press release...')" class="text-xs font-bold text-navy dark:text-blue-400 hover:underline">Read Full Article &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-darkcard rounded-3xl overflow-hidden shadow-lg border border-slate-100 dark:border-slate-800">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=600&auto=format&fit=crop" class="h-48 w-full object-cover">
+                        <div class="p-6">
+                            <span class="text-[10px] font-bold text-amber uppercase">Education Spotlight</span>
+                            <h3 class="font-bold text-base text-navy dark:text-white mt-1 mb-2">How Street Classrooms Are Changing Slum Futures</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">How basic digital literacy is helping street children gain admission into public schools...</p>
+                            <a href="#blog" onclick="showToast('Loading educational report...')" class="text-xs font-bold text-navy dark:text-blue-400 hover:underline">Read Full Story &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PAGE 20: 24X7 HELPLINE & CONTACT CENTER -->
+        <section id="view-contact" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-crimson font-bold text-xs uppercase tracking-widest block mb-2">We Are Here 24x7</span>
+                    <h1 class="text-4xl font-black font-serif text-navy dark:text-white">Contact Us & Emergency Hotlines</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">Reach out for emergency flood assistance, donation queries, corporate tie-ups, or volunteer inquiries.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow border border-slate-100 dark:border-slate-800 text-center">
+                        <i class="fas fa-phone-volume text-crimson text-3xl mb-3"></i>
+                        <h4 class="font-bold text-base text-navy dark:text-white">Emergency Disaster SOS</h4>
+                        <span class="block text-sm font-black text-crimson my-1">1800-HOPE-SOS</span>
+                        <span class="text-[10px] text-slate-400">Toll-Free • 24x7 Active Dispatch</span>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow border border-slate-100 dark:border-slate-800 text-center">
+                        <i class="fas fa-shield-cat text-purple-600 text-3xl mb-3"></i>
+                        <h4 class="font-bold text-base text-navy dark:text-white">Women Helpline Network</h4>
+                        <span class="block text-sm font-black text-purple-600 my-1">1800-HEAR-HER</span>
+                        <span class="text-[10px] text-slate-400">Confidential Legal & Distress Help</span>
+                    </div>
+                    <div class="bg-white dark:bg-darkcard p-6 rounded-3xl shadow border border-slate-100 dark:border-slate-800 text-center">
+                        <i class="fas fa-envelope text-teal text-3xl mb-3"></i>
+                        <h4 class="font-bold text-base text-navy dark:text-white">Email & Office Queries</h4>
+                        <span class="block text-sm font-black text-navy dark:text-blue-400 my-1">help@hopealive.org</span>
+                        <span class="text-[10px] text-slate-400">Response within 2 hours</span>
+                    </div>
+                </div>
+
+                <!-- Contact Form + Interactive FAQ Accordion -->
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="bg-white dark:bg-darkcard p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800">
+                        <h3 class="text-xl font-bold font-serif text-navy dark:text-white mb-4">Send Us a Direct Message</h3>
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <input type="text" placeholder="Your Name" required class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            <input type="email" placeholder="Your Email Address" required class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                            <select class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full">
+                                <option>General Inquiry</option>
+                                <option>Emergency Flood Assistance Request</option>
+                                <option>Donation & 80G Tax Receipt Help</option>
+                                <option>CSR & Corporate Partnership</option>
+                            </select>
+                            <textarea rows="4" placeholder="Write your message here..." required class="bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-xs w-full"></textarea>
+                            <button type="submit" class="bg-navy text-white font-bold px-6 py-3 rounded-xl text-xs hover:bg-slate-900 transition w-full shadow">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold font-serif text-navy dark:text-white mb-4">Frequently Asked Questions (FAQ)</h3>
+                        <div class="space-y-3">
+                            <div class="bg-white dark:bg-darkcard p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                                <button onclick="toggleFaq(this)" class="w-full text-left font-bold text-xs text-navy dark:text-white flex justify-between items-center">
+                                    <span>How do I claim my 80G Tax Exemption?</span>
+                                    <i class="fas fa-chevron-down text-xs"></i>
+                                </button>
+                                <p class="faq-ans hidden text-xs text-slate-500 mt-2 leading-relaxed">
+                                    When you donate on our website, your official 80G tax receipt is instantly generated with a unique receipt number and PAN card verification. You can also print/download it anytime from the Donate page.
+                                </p>
+                            </div>
+                            <div class="bg-white dark:bg-darkcard p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                                <button onclick="toggleFaq(this)" class="w-full text-left font-bold text-xs text-navy dark:text-white flex justify-between items-center">
+                                    <span>Is my donation used 100% directly for the chosen cause?</span>
+                                    <i class="fas fa-chevron-down text-xs"></i>
+                                </button>
+                                <p class="faq-ans hidden text-xs text-slate-500 mt-2 leading-relaxed">
+                                    Yes! Over 88% of all funds directly purchase raw ration, blankets, medicines, and tree saplings. Audited reports are published transparently on our About Us page.
+                                </p>
+                            </div>
+                            <div class="bg-white dark:bg-darkcard p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+                                <button onclick="toggleFaq(this)" class="w-full text-left font-bold text-xs text-navy dark:text-white flex justify-between items-center">
+                                    <span>How can colleges or students organize a drive with you?</span>
+                                    <i class="fas fa-chevron-down text-xs"></i>
+                                </button>
+                                <p class="faq-ans hidden text-xs text-slate-500 mt-2 leading-relaxed">
+                                    Students can sign up on our Volunteer page to generate their Youth Ambassador ID badge and coordinate local donation drives in their colleges.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- GLOBAL FOOTER -->
+    <footer class="bg-navy text-white pt-16 pb-8 border-t border-slate-800 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Col 1 -->
+                <div>
+                    <a href="#home" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-crimson rounded-xl flex items-center justify-center text-white text-xl">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <span class="text-xl font-black font-serif">HOPE ALIVE</span>
+                    </a>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                        "Hope is not a dream. It is a promise we keep every single day for those forgotten by society."
+                    </p>
+                    <div class="flex space-x-3 text-sm text-slate-400">
+                        <a href="#" class="hover:text-crimson"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-crimson"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-crimson"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-crimson"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-xs font-black uppercase text-amber tracking-wider mb-4">Core Emergency Drives</h4>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li><a href="#food-drive" class="hover:text-crimson">🍲 Food for All Patrol</a></li>
+                        <li><a href="#clothes-drive" class="hover:text-crimson">🧥 Winter Blanket Drive</a></li>
+                        <li><a href="#flood-relief" class="hover:text-crimson">🚨 Assam & Bihar Flood Rescue</a></li>
+                        <li><a href="#tree-plantation" class="hover:text-crimson">🌱 Plant a Tree Campaign</a></li>
+                        <li><a href="#women-safety" class="hover:text-crimson">🛡️ Sakhi Women Safety</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-xs font-black uppercase text-amber tracking-wider mb-4">Quick Navigation (20 Pages)</h4>
+                    <ul class="space-y-2 text-xs text-slate-300">
+                        <li><a href="#about" class="hover:text-crimson">About & Financial Transparency</a></li>
+                        <li><a href="#impact-stories" class="hover:text-crimson">Stories of Hope (Impact Wall)</a></li>
+                        <li><a href="#volunteer" class="hover:text-crimson">Volunteer & Youth Badge Pass</a></li>
+                        <li><a href="#donate" class="hover:text-crimson">80G Tax Exemption Receipt</a></li>
+                        <li><a href="#contact" class="hover:text-crimson">24x7 Emergency Contact Center</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="text-xs font-black uppercase text-amber tracking-wider mb-4">Project Declaration</h4>
+                    <div class="p-4 bg-slate-800/80 rounded-2xl border border-slate-700 text-xs text-slate-300">
+                        <span class="block font-bold text-white mb-1">🎓 1st Year College Academic Project</span>
+                        <p class="text-[11px] text-slate-400">Designed & built as a comprehensive NGO web application showcasing full responsive layout, routing, and interactive forms.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500">
+                <p>© 2026 HOPE ALIVE FOUNDATION. All Rights Reserved. Regd NGO No: 80G/12A-9042.</p>
+                <div class="flex space-x-4 mt-2 sm:mt-0">
+                    <a href="#about" class="hover:underline">Privacy Policy</a>
+                    <a href="#about" class="hover:underline">Terms of Service</a>
+                    <a href="#contact" class="hover:underline">Helpline Hotline</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GLOBAL DYNAMIC TOAST NOTIFICATION POPUP -->
+    <div id="toast-msg" class="fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs font-semibold hidden z-50 items-center space-x-3 transition-all transform translate-y-10">
+        <i class="fas fa-check-circle text-emerald-400 text-base"></i>
+        <span id="toast-text">Notification text</span>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC & ROUTER -->
+    <script>
+        // List of all 20 pages with titles for router and search
+        const PAGES = [
+            { id: 'home', name: 'Home Page & Live Impact' },
+            { id: 'about', name: 'About Us & Financial Transparency' },
+            { id: 'food-drive', name: 'Food for All (Hunger Relief)' },
+            { id: 'clothes-drive', name: 'Warmth & Clothing Drive' },
+            { id: 'tree-plantation', name: 'Tree Plantation (Green Earth)' },
+            { id: 'flood-relief', name: 'Disaster & Flood Emergency SOS' },
+            { id: 'women-safety', name: 'Women Safety & Self Defense' },
+            { id: 'education', name: 'Shiksha Abhiyan (Child Education)' },
+            { id: 'healthcare', name: 'Healthcare & Mobile Medical Camps' },
+            { id: 'clean-water', name: 'Jal Se Jeevan (Clean Drinking Water)' },
+            { id: 'elder-care', name: 'Dignity for Elders (Senior Care)' },
+            { id: 'skill-dev', name: 'Skill Development & Livelihood' },
+            { id: 'animal-welfare', name: 'Paws of Hope (Animal Rescue)' },
+            { id: 'sanitation', name: 'Cleanliness & Sanitation Campaign' },
+            { id: 'impact-stories', name: 'Stories of Hope (Impact Wall)' },
+            { id: 'volunteer', name: 'Get Involved & Volunteer Badge' },
+            { id: 'donate', name: 'Donate & Instant 80G Tax Receipt' },
+            { id: 'events', name: 'Events & Field Drive Calendar' },
+            { id: 'blog', name: 'News, Field Reports & Blogs' },
+            { id: 'contact', name: '24x7 Helpline & Contact Center' }
+        ];
+
+        // Client-Side Hash Router Function
+        function navigateRouter() {
+            let hash = window.location.hash.replace('#', '') || 'home';
+            
+            // Validate route
+            const validPage = PAGES.find(p => p.id === hash);
+            if (!validPage) {
+                hash = 'home';
+            }
+
+            // Hide all views
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // Show current target view
+            const targetView = document.getElementById('view-' + hash);
+            if (targetView) {
+                targetView.classList.add('active');
+            }
+
+            // Update Breadcrumb
+            const breadcrumbBar = document.getElementById('breadcrumb-bar');
+            const breadcrumbCurrent = document.getElementById('breadcrumb-current');
+            if (hash === 'home') {
+                breadcrumbBar.classList.add('hidden');
+            } else {
+                breadcrumbBar.classList.remove('hidden');
+                breadcrumbCurrent.innerText = validPage ? validPage.name : hash;
+            }
+
+            // Highlight Active Nav Links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === '#' + hash) {
+                    link.classList.add('text-crimson', 'font-black');
+                } else {
+                    link.classList.remove('text-crimson', 'font-black');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Window Event Listeners for Router
+        window.addEventListener('hashchange', navigateRouter);
+        window.addEventListener('load', () => {
+            navigateRouter();
+            initCounters();
+        });
+
+        // Theme Switcher Logic
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                html.classList.add('dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+
+        // Mobile Menu Drawer
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Global Search Logic (Desktop)
+        function handleGlobalSearch() {
+            const query = document.getElementById('global-search').value.toLowerCase().trim();
+            const resultsBox = document.getElementById('search-results');
+            
+            if (!query) {
+                resultsBox.classList.add('hidden');
+                return;
+            }
+
+            const matches = PAGES.filter(p => p.name.toLowerCase().includes(query) || p.id.includes(query));
+            
+            if (matches.length > 0) {
+                resultsBox.innerHTML = matches.map(m => `
+                    <a href="#${m.id}" onclick="document.getElementById('search-results').classList.add('hidden')" class="block p-2 text-xs hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-800 dark:text-slate-200 font-medium">
+                        <i class="fas fa-link text-crimson mr-2"></i> ${m.name}
+                    </a>
+                `).join('');
+                resultsBox.classList.remove('hidden');
+            } else {
+                resultsBox.innerHTML = `<div class="p-2 text-xs text-slate-400">No pages found matching "${query}"</div>`;
+                resultsBox.classList.remove('hidden');
+            }
+        }
+
+        // Global Search Logic (Mobile)
+        function handleGlobalSearchMobile() {
+            const query = document.getElementById('mobile-search').value.toLowerCase().trim();
+            const resultsBox = document.getElementById('mobile-search-results');
+            
+            if (!query) {
+                resultsBox.classList.add('hidden');
+                return;
+            }
+
+            const matches = PAGES.filter(p => p.name.toLowerCase().includes(query) || p.id.includes(query));
+            if (matches.length > 0) {
+                resultsBox.innerHTML = matches.map(m => `
+                    <a href="#${m.id}" onclick="closeMobileMenu()" class="block p-2 text-xs hover:bg-slate-200 dark:hover:bg-slate-700 rounded font-medium">
+                        👉 ${m.name}
+                    </a>
+                `).join('');
+                resultsBox.classList.remove('hidden');
+            } else {
+                resultsBox.classList.add('hidden');
+            }
+        }
+
+        // Dynamic Toast Helper
+        function showToast(text) {
+            const toast = document.getElementById('toast-msg');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = text;
+            toast.classList.remove('hidden', 'translate-y-10');
+            toast.classList.add('flex', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('hidden', 'translate-y-10');
+            }, 3500);
+        }
+
+        // Home Impact Calculator
+        function updateImpactCalc(val) {
+            document.getElementById('impact-amount-display').innerText = val;
+            document.getElementById('calc-btn-amount').innerText = '$' + val;
+            document.getElementById('calc-meals').innerText = val * 3;
+            document.getElementById('calc-trees').innerText = Math.floor(val / 5);
+            document.getElementById('calc-kits').innerText = Math.floor(val / 25);
+        }
+
+        // Tree Plantation Virtual Simulator
+        function handleVirtualTreePlant(e) {
+            e.preventDefault();
+            const species = document.getElementById('tree-type').value;
+            const dedication = document.getElementById('tree-dedication').value;
+            const planter = document.getElementById('tree-planter').value;
+
+            const container = document.getElementById('tree-growth-container');
+            container.innerHTML = `
+                <div class="text-6xl text-teal mb-3 animate-bounce">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <span class="bg-teal text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded-full mb-1">DEDICATED DIGITAL TREE</span>
+                <h4 class="font-bold text-navy dark:text-white text-base">${species}</h4>
+                <p class="text-xs font-semibold text-crimson mt-1">"${dedication}"</p>
+                <p class="text-[10px] text-slate-500 mt-2">Planted by: <b>${planter}</b> • Target Plot: Sector 7 Urban Forest</p>
+            `;
+
+            // Append to Forest Wall
+            const wall = document.getElementById('forest-wall');
+            const newCard = document.createElement('div');
+            newCard.className = "bg-teal/10 dark:bg-slate-800 p-4 rounded-2xl border border-teal/30 flex items-center space-x-3";
+            newCard.innerHTML = `
+                <i class="fas fa-tree text-teal text-2xl"></i>
+                <div>
+                    <span class="block text-xs font-bold text-navy dark:text-white">${species.split('-')[0]}</span>
+                    <span class="block text-[10px] text-slate-500">By ${planter} (${dedication})</span>
+                </div>
+            `;
+            wall.prepend(newCard);
+
+            showToast('🌱 Virtual Tree Sapling Dedicated Successfully!');
+        }
+
+        // SOS Flood Request Submission
+        function handleSOSRequest(e) {
+            e.preventDefault();
+            document.getElementById('sos-status-panel').classList.remove('hidden');
+            showToast('🚨 SOS Emergency Signal Sent to Field Rescue Squad!');
+        }
+
+        // Volunteer ID Badge Generator
+        function handleVolunteerSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('vol-name').value;
+            const role = document.getElementById('vol-role').value;
+            const city = document.getElementById('vol-city').value;
+
+            document.getElementById('badge-name').innerText = name;
+            document.getElementById('badge-role').innerText = role;
+            document.getElementById('badge-city').innerText = 'Location: ' + city;
+
+            showToast('🤝 Volunteer ID Pass Generated Successfully!');
+        }
+
+        // Donation & 80G Receipt Generator Logic
+        function setPresetAmount(amt) {
+            document.getElementById('custom-donate-amt').value = amt;
+            document.getElementById('rcpt-amt').innerText = '$' + amt + '.00';
+        }
+
+        function setFreq(btn, freq) {
+            document.querySelectorAll('.freq-btn').forEach(b => {
+                b.classList.remove('bg-crimson', 'text-white');
+                b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+            });
+            btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+            btn.classList.add('bg-crimson', 'text-white');
+        }
+
+        function handleDonationSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('donor-fullname').value;
+            const pan = document.getElementById('donor-pan').value;
+            const amt = document.getElementById('custom-donate-amt').value;
+            const cause = document.getElementById('donate-cause').value;
+
+            document.getElementById('rcpt-name').innerText = name;
+            document.getElementById('rcpt-pan').innerText = pan.toUpperCase();
+            document.getElementById('rcpt-cause').innerText = cause;
+            document.getElementById('rcpt-amt').innerText = '$' + parseFloat(amt).toFixed(2);
+            document.getElementById('receipt-no').innerText = 'NO: HAF-80G-' + Math.floor(1000 + Math.random() * 9000);
+
+            showToast('💳 Payment Successful! 80G Tax Receipt Updated.');
+        }
+
+        // Blood Donor Filter
+        function filterBloodDonors() {
+            const selected = document.getElementById('blood-group-select').value;
+            const items = document.querySelectorAll('.donor-item');
+            
+            items.forEach(item => {
+                if (selected === 'ALL' || item.dataset.group === selected) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            showToast('Filtered blood donors for: ' + selected);
+        }
+
+        // Form Helpers
+        function handleMealRequest(e) {
+            e.preventDefault();
+            showToast('🍲 Locality Meal Van Request Submitted!');
+            e.target.reset();
+        }
+
+        function handleClothesPickup(e) {
+            e.preventDefault();
+            showToast('🧥 Home Pickup Scheduled! Our van driver will contact you.');
+            e.target.reset();
+        }
+
+        function handleAnimalReport(e) {
+            e.preventDefault();
+            showToast('🐾 Animal Rescue Ambulance Alert Dispatched!');
+            e.target.reset();
+            document.getElementById('animal-img-preview').classList.add('hidden');
+        }
+
+        function previewAnimalImage(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('preview-img-tag').src = event.target.result;
+                    document.getElementById('animal-img-preview').classList.remove('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function bookEventSeat(btn) {
+            btn.innerText = "✓ RSVP Confirmed (Seat Booked)";
+            btn.classList.replace('bg-navy', 'bg-emerald-600');
+            showToast('🎉 Seat Reserved for Field Drive!');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast('✉️ Message Sent! Our representative will call you back.');
+            e.target.reset();
+        }
+
+        function toggleFaq(btn) {
+            const ans = btn.nextElementSibling;
+            ans.classList.toggle('hidden');
+        }
+
+        function selectSponsorOption(card, amt) {
+            document.querySelectorAll('.meal-card').forEach(c => c.classList.remove('border-crimson'));
+            card.classList.add('border-crimson');
+            showToast('Selected $' + amt + ' Meal Sponsorship');
+        }
+
+        // Number Counter Animation for Home Page
+        function initCounters() {
+            const animateValue = (id, start, end, duration) => {
+                const obj = document.getElementById(id);
+                if (!obj) return;
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    obj.innerText = Math.floor(progress * (end - start) + start).toLocaleString();
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+
+            animateValue('counter-meals', 1000, 54820, 2000);
+            animateValue('counter-trees', 500, 12450, 2000);
+            animateValue('counter-rescued', 200, 8910, 2000);
+            animateValue('counter-kids', 100, 3200, 2000);
+        }
+    </script>
+</body>
+</html>
+This is code of our website here make changes that remove meet our core leadership and put their names as Nayan Patil ,Shlok Wadodkar, Vedant Alone, Abhinav Gaikwad . Also make change that convert dollar to rupees . 
+<script>
+(function () {
+  const RATE = 92; // rupees per dollar
+  const rs = d => '₹' + Math.round(d * RATE).toLocaleString('en-IN');
+  const $id = id => document.getElementById(id);
+ 
+  // 1. Team section
+  const team = ['Nayan Patil', 'Shlok Wadodkar', 'Vedant Alone', 'Abhinav Gaikwad'];
+  document.querySelectorAll('#view-about h2').forEach(h => {
+    if (!h.textContent.includes('Core Leadership')) return;
+    h.textContent = 'Our Team';
+    h.parentElement.nextElementSibling.innerHTML = team.map(name => `
+      <div class="bg-white dark:bg-darkcard p-6 rounded-2xl shadow border border-slate-100 dark:border-slate-800 text-center">
+        <div class="w-24 h-24 rounded-full mx-auto mb-4 bg-navy text-white flex items-center justify-center text-2xl font-bold border-4 border-crimson">
+          ${name.split(' ').map(w => w[0]).join('')}
+        </div>
+        <h4 class="font-bold text-base text-navy dark:text-white">${name}</h4>
+        <span class="text-xs text-crimson font-semibold">Team Member</span>
+      </div>`).join('');
+  });
+ 
+  // 2. Dollar to rupee in all visible text
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)) continue;
+    let t = node.textContent;
+    t = t.replace(/\$\s?(\d[\d,]*(?:\.\d+)?)/g, (m, n) => rs(Number(n.replace(/,/g, ''))));
+    if (t.trim() === '$') t = '₹';
+    t = t.replace('($)', '(₹)')
+         .replace(/Every Dollar/g, 'Every Rupee')
+         .replace(/Every dollar/g, 'Every rupee')
+         .replace('Aristha Roy', 'Hope Alive Team')
+         .replace('Boat Captain Vikram', 'our boat captain');
+    node.textContent = t;
+  }
+ 
+  // 3. Home page slider
+  const slider = $id('impact-slider');
+  Object.assign(slider, { min: 5 * RATE, max: 200 * RATE, step: 5 * RATE });
+  window.updateImpactCalc = function (val) {
+    const d = val / RATE;
+    $id('impact-amount-display').innerText = Number(val).toLocaleString('en-IN');
+    $id('calc-btn-amount').innerText = rs(d);
+    $id('calc-meals').innerText = Math.round(d * 3);
+    $id('calc-trees').innerText = Math.floor(d / 5);
+    $id('calc-kits').innerText = Math.floor(d / 25);
+  };
+  slider.value = 25 * RATE;
+  updateImpactCalc(slider.value);
+ 
+  // 4. Donation form and receipt
+  const amount = $id('custom-donate-amt');
+  amount.value = 25 * RATE;
+  amount.placeholder = 'Or enter custom amount in ₹';
+  const showAmount = v => $id('rcpt-amt').innerText = '₹' + Number(v).toLocaleString('en-IN');
+ 
+  window.setPresetAmount = function (d) {
+    amount.value = d * RATE;
+    showAmount(amount.value);
+  };
+  const oldDonate = window.handleDonationSubmit;
+  window.handleDonationSubmit = function (e) {
+    oldDonate(e);
+    showAmount(amount.value);
+  };
+ 
+  // 5. Meal sponsorship popup
+  const oldSponsor = window.selectSponsorOption;
+  window.selectSponsorOption = function (card, d) {
+    oldSponsor(card, d);
+    showToast('Selected ' + rs(d) + ' Meal Sponsorship');
+  };
+})();
+</script>
+ 
